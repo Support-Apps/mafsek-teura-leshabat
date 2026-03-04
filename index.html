@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" id="html-root">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מדריך מפסק שבת | Shabbat Fridge Switch Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&family=Amatic+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #FFD7E8;
+    --pink-dark: #f5b8cf;
+    --mint: #C8F0DC;
+    --mint-dark: #a3dfc0;
+    --gold: #C9A84C;
+    --gold-light: #E8D4A0;
+    --cream: #FFFAF5;
+    --dark: #3D2C2C;
+    --medium: #6B5050;
+    --light-bg: #FFF5F8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* LANG BAR */
+  .lang-bar {
+    background: var(--dark);
+    padding: 0.6rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .bsd-bar {
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.82rem;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+  .lang-toggle {
+    display: flex;
+    gap: 0.4rem;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50px;
+    padding: 0.3rem;
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,0.55);
+    padding: 0.35rem 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: 'Heebo', sans-serif;
+    transition: all 0.25s;
+  }
+  .lang-btn.active { background: var(--gold); color: var(--dark); }
+
+  /* HERO */
+  .hero {
+    background: var(--pink);
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 220px; height: 220px;
+    background: #A8D8F0;
+    border-radius: 50%;
+    opacity: 0.55;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -40px;
+    width: 280px; height: 280px;
+    background: #C8F0DC;
+    border-radius: 50%;
+    opacity: 0.45;
+  }
+  .hero-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    position: relative; z-index: 1;
+    animation: floatIcon 3s ease-in-out infinite;
+  }
+  @keyframes floatIcon {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .hero h1 {
+    font-family: 'Amatic SC', cursive;
+    font-size: clamp(2.4rem, 6vw, 3.8rem);
+    color: var(--dark);
+    font-weight: 700;
+    line-height: 1.2;
+    position: relative; z-index: 1;
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--medium);
+    margin-top: 0.8rem;
+    font-weight: 300;
+    position: relative; z-index: 1;
+  }
+  .gold-line {
+    width: 80px; height: 3px;
+    background: var(--gold);
+    margin: 1.5rem auto;
+    border-radius: 2px;
+  }
+
+  /* INTRO */
+  .intro-card {
+    max-width: 760px;
+    margin: -1.5rem auto 0;
+    background: white;
+    border-radius: 24px;
+    padding: 2rem 2.5rem;
+    box-shadow: 0 8px 40px rgba(201,168,76,0.12);
+    position: relative; z-index: 2;
+    border-top: 4px solid var(--gold);
+    text-align: center;
+  }
+  .intro-card p { font-size: 1.05rem; line-height: 1.9; color: var(--medium); }
+  .intro-card strong { color: var(--gold); }
+
+  /* SECTIONS */
+  .section-wrapper { max-width: 820px; margin: 3rem auto; padding: 0 1.5rem; }
+  .section-label {
+    font-family: 'Amatic SC', cursive;
+    font-size: 1rem; color: var(--gold);
+    letter-spacing: 3px; text-transform: uppercase;
+    text-align: center; margin-bottom: 0.3rem;
+  }
+  .section-title {
+    font-family: 'Amatic SC', cursive;
+    font-size: 2.3rem; text-align: center;
+    color: var(--dark); margin-bottom: 2rem; font-weight: 700;
+  }
+
+  /* METHOD CARDS */
+  .method-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem 2rem 1.5rem;
+    margin-bottom: 1.8rem;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    border-right: 5px solid var(--pink-dark);
+    transition: transform 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+  }
+  .method-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+  .method-card.mint      { border-right-color: var(--mint-dark); }
+  .method-card.gold-card { border-right-color: var(--gold); }
+
+  .method-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--pink); color: var(--dark);
+    border-radius: 50px; padding: 0.3rem 1rem;
+    font-size: 0.8rem; font-weight: 600; margin-bottom: 1rem;
+  }
+  .method-card.mint .method-badge      { background: var(--mint); }
+  .method-card.gold-card .method-badge { background: var(--gold-light); }
+
+  .method-card h3 {
+    font-family: 'Amatic SC', cursive;
+    font-size: 1.9rem; color: var(--dark);
+    margin-bottom: 0.7rem; font-weight: 700;
+  }
+  .method-card .desc { color: var(--medium); font-size: 0.97rem; margin-bottom: 1.2rem; line-height: 1.7; }
+
+  .steps { list-style: none; margin-top: 0.5rem; }
+  .steps li { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 0.9rem; font-size: 0.97rem; color: var(--dark); line-height: 1.6; }
+  .step-num {
+    min-width: 32px; height: 32px; background: var(--pink);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.85rem; color: var(--dark); flex-shrink: 0; margin-top: 1px;
+  }
+  .method-card.mint .step-num      { background: var(--mint); }
+  .method-card.gold-card .step-num { background: var(--gold-light); }
+
+  .tools-grid { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0; }
+  .tool-tag {
+    background: var(--light-bg); border: 1px solid var(--pink-dark);
+    border-radius: 50px; padding: 0.3rem 0.9rem;
+    font-size: 0.85rem; color: var(--medium);
+    display: flex; align-items: center; gap: 0.3rem;
+  }
+  .method-card.mint .tool-tag      { border-color: var(--mint-dark); background: #f5fff9; }
+  .method-card.gold-card .tool-tag { border-color: var(--gold); background: #fffbf0; }
+
+  .tip-box {
+    background: var(--mint); border-radius: 12px;
+    padding: 0.9rem 1.2rem; font-size: 0.9rem;
+    color: var(--dark); margin-top: 1.2rem;
+  }
+  .warning-box {
+    background: #fff3cd; border-right: 3px solid #f0a500;
+    border-radius: 12px; padding: 0.9rem 1.2rem;
+    font-size: 0.9rem; color: #5a3e00; margin: 1rem 0;
+  }
+
+  /* TABLE */
+  .table-wrapper { overflow-x: auto; border-radius: 16px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); margin-top: 1.5rem; }
+  table { width: 100%; border-collapse: collapse; background: white; font-size: 0.95rem; }
+  table th { background: var(--pink); padding: 1rem 1.2rem; text-align: right; font-weight: 600; color: var(--dark); font-family: 'Amatic SC', cursive; font-size: 1.1rem; }
+  table td { padding: 0.9rem 1.2rem; border-bottom: 1px solid #f0e8ec; color: var(--medium); vertical-align: middle; }
+  table tr:last-child td { border-bottom: none; }
+  table tr:hover td { background: var(--light-bg); }
+  .stars { color: var(--gold); }
+
+  /* HALACHIC */
+  .halacha-section { background: var(--pink); padding: 3rem 2rem; text-align: center; margin: 2rem 0; }
+  .halacha-card {
+    max-width: 640px; margin: 0 auto; background: white;
+    border-radius: 20px; padding: 2.5rem 2rem;
+    box-shadow: 0 8px 32px rgba(201,168,76,0.15);
+    border: 2px solid var(--gold-light);
+  }
+  .halacha-card .menorah { font-size: 3rem; margin-bottom: 1rem; }
+  .halacha-card h3 { font-family: 'Amatic SC', cursive; font-size: 2rem; color: var(--dark); margin-bottom: 1rem; font-weight: 700; }
+  .halacha-card p { font-size: 0.97rem; color: var(--medium); line-height: 1.9; }
+
+  /* FOOTER */
+  footer { background: var(--dark); color: var(--gold-light); text-align: center; padding: 2.5rem 1rem; }
+  footer .logo-footer { font-family: 'Amatic SC', cursive; font-size: 2.5rem; font-weight: 700; color: var(--gold); margin-bottom: 0.5rem; }
+  footer p { font-size: 0.85rem; opacity: 0.7; line-height: 1.8; }
+
+  /* DIVIDER */
+  .divider { display: flex; align-items: center; gap: 1rem; max-width: 820px; padding: 0 1.5rem; margin: 2.5rem auto; }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--pink-dark); }
+  .divider span { font-size: 1.3rem; }
+
+  /* FADE IN */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* LTR MODE */
+  body.ltr { direction: ltr; }
+  body.ltr .method-card { border-right: none; border-left: 5px solid var(--pink-dark); }
+  body.ltr .method-card.mint      { border-left-color: var(--mint-dark); }
+  body.ltr .method-card.gold-card { border-left-color: var(--gold); }
+  body.ltr .warning-box { border-right: none; border-left: 3px solid #f0a500; }
+  body.ltr table th { text-align: left; }
+
+  /* LANG VISIBILITY */
+  .he-content { display: block; }
+  .en-content { display: none; }
+  body.ltr .he-content { display: none; }
+  body.ltr .en-content { display: block; }
+
+  /* inline spans */
+  span.he-content, span.en-content { display: inline; }
+  body.ltr span.he-content { display: none; }
+
+  @media (max-width: 600px) {
+    .intro-card { padding: 1.5rem; }
+    .method-card { padding: 1.4rem; }
+    .hero h1 { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body id="body-root">
+
+<!-- LANG BAR -->
+<div class="lang-bar">
+  <span class="bsd-bar">בס״ד</span>
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btn-he" onclick="setLang('he')">עברית</button>
+    <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <h1 class="he-content">מפסק שבת למקרר</h1>
+  <h1 class="en-content">Shabbat Fridge Light Switch</h1>
+  <p class="hero-sub he-content">מדריך מקצועי וקל להכנה עצמית</p>
+  <p class="hero-sub en-content">A professional step-by-step DIY guide</p>
+  <div class="gold-line"></div>
+</section>
+
+<!-- INTRO -->
+<div style="padding: 0 1.5rem;">
+  <div class="intro-card fade-in">
+    <p class="he-content">
+      בשבת הקדושה, פתיחת דלת המקרר מדליקה את נורת התאורה הפנימית —
+      <strong>דבר האסור מן התורה</strong> משום הבערה.<br>
+      במדריך זה תמצאו <strong>4 שיטות שונות</strong>, מהקלה ביותר ועד הטכנית,
+      כדי שכל אחד יבחר את הפתרון המתאים לו.
+    </p>
+    <p class="en-content">
+      On the holy Shabbat, opening the refrigerator door activates the interior light —
+      <strong>which is forbidden by Torah law</strong> as an act of kindling fire.<br>
+      This guide presents <strong>4 different solutions</strong>, from the simplest to the most technical,
+      so you can choose the one that works best for you.
+    </p>
+  </div>
+</div>
+
+<div class="divider"><span>✦</span></div>
+
+<!-- METHODS -->
+<div class="section-wrapper">
+  <p class="section-label he-content">שלב אחר שלב</p>
+  <p class="section-label en-content">Step by Step</p>
+  <h2 class="section-title he-content">4 שיטות לבחירה</h2>
+  <h2 class="section-title en-content">4 Methods to Choose From</h2>
+
+  <!-- METHOD 1 -->
+  <div class="method-card pink fade-in">
+    <div class="method-badge he-content">⭐ הכי פשוט</div>
+    <div class="method-badge en-content">⭐ Easiest Method</div>
+    <h3 class="he-content">שיטה 1 — הוצאת הנורה</h3>
+    <h3 class="en-content">Method 1 — Remove the Bulb</h3>
+    <p class="desc he-content">ללא כלים, ללא חיווט. הפתרון הבסיסי והכשר ביותר לדעת רוב הפוסקים.</p>
+    <p class="desc en-content">No tools, no wiring. The most basic and halachically ideal solution according to most authorities.</p>
+    <ul class="steps">
+      <li><span class="step-num">1</span><span class="he-content">פתחו את דלת המקרר לפני כניסת שבת</span><span class="en-content">Open the refrigerator door before Shabbat begins</span></li>
+      <li><span class="step-num">2</span><span class="he-content">מצאו את נורת התאורה הפנימית (בד"כ בתקרת המקרר)</span><span class="en-content">Locate the interior light bulb (usually at the top or side wall)</span></li>
+      <li><span class="step-num">3</span><span class="he-content">הסירו אותה — סיבוב נגד כיוון השעון, או לחיצה ושחרור לפי הסוג</span><span class="en-content">Remove it — twist counterclockwise, or press and release depending on type</span></li>
+      <li><span class="step-num">4</span><span class="he-content">הניחו אותה בצד במקום בטוח — החזירו אחרי הבדלה</span><span class="en-content">Set it aside safely — replace it after Havdalah</span></li>
+    </ul>
+    <div class="tip-box he-content">💡 זה הפתרון המומלץ ביותר — פשוט, בטוח, ומאושר הלכתית ללא כל ספק!</div>
+    <div class="tip-box en-content">💡 This is the most recommended solution — simple, safe, and fully approved by halachic authorities!</div>
+  </div>
+
+  <!-- METHOD 2 -->
+  <div class="method-card mint fade-in">
+    <div class="method-badge he-content">🧲 ללא הלחמה</div>
+    <div class="method-badge en-content">🧲 No Soldering Needed</div>
+    <h3 class="he-content">שיטה 2 — מגנט על המיקרו-סוויץ׳</h3>
+    <h3 class="en-content">Method 2 — Magnet on the Micro-Switch</h3>
+    <p class="desc he-content">המקרר כולל כפתור קטן שנלחץ כשהדלת סגורה וכבה את הנורה. מגנט חזק יכול להחזיק את הכפתור לחוץ גם כשהדלת פתוחה.</p>
+    <p class="desc en-content">The fridge has a small button pressed when the door closes, turning off the light. A strong magnet can hold it pressed even when the door is open.</p>
+    <p style="font-weight:600;font-size:0.9rem;margin-bottom:0.5rem;color:var(--dark);" class="he-content">מה צריך:</p>
+    <p style="font-weight:600;font-size:0.9rem;margin-bottom:0.5rem;color:var(--dark);" class="en-content">What you need:</p>
+    <div class="tools-grid">
+      <span class="tool-tag he-content">🧲 מגנט ניאודימיום קטן (≈10 ₪)</span>
+      <span class="tool-tag en-content">🧲 Small neodymium magnet (~$3)</span>
+      <span class="tool-tag he-content">📌 סרט דבק דו-צדדי חזק</span>
+      <span class="tool-tag en-content">📌 Strong double-sided tape</span>
+    </div>
+    <ul class="steps">
+      <li><span class="step-num">1</span><span class="he-content">מצאו את המיקרו-סוויץ׳ — כפתור קטן בצד מסגרת הדלת</span><span class="en-content">Find the micro-switch — a small button on the door frame</span></li>
+      <li><span class="step-num">2</span><span class="he-content">לחצו עליו בידכם — הנורה כבתה? ✓ מצאתם אותו!</span><span class="en-content">Press it with your finger — light goes off? ✓ You found it!</span></li>
+      <li><span class="step-num">3</span><span class="he-content">הדביקו את המגנט ממול לסוויץ׳ על גוף המקרר, במרחק 1–2 ס"מ</span><span class="en-content">Attach the magnet opposite the switch on the fridge body, 1–2 cm away</span></li>
+      <li><span class="step-num">4</span><span class="he-content">בדקו שהנורה נשארת כבויה גם כשהדלת פתוחה</span><span class="en-content">Verify the light stays off even with the door open</span></li>
+      <li><span class="step-num">5</span><span class="he-content">לפני שבת: הדביקו את המגנט במקומו הקבוע</span><span class="en-content">Before Shabbat: attach the magnet to its permanent spot</span></li>
+    </ul>
+    <div class="warning-box he-content">⚠️ לא כל סוג מיקרו-סוויץ׳ רגיש למגנטים — תלוי בדגם המקרר.</div>
+    <div class="warning-box en-content">⚠️ Not all micro-switches respond to magnets — depends on your fridge model.</div>
+  </div>
+
+  <!-- METHOD 3 -->
+  <div class="method-card gold-card fade-in">
+    <div class="method-badge he-content">🔧 עם כלים</div>
+    <div class="method-badge en-content">🔧 With Basic Tools</div>
+    <h3 class="he-content">שיטה 3 — מפסק ידני בסדרה</h3>
+    <h3 class="en-content">Method 3 — Manual Inline Switch</h3>
+    <p class="desc he-content">חיבור מפסק קטן בסדרה עם חוט הנורה, מחוץ לגוף המקרר. מכבים לפני שבת ומדליקים אחרי הבדלה.</p>
+    <p class="desc en-content">Wire a small toggle switch in series with the light circuit, outside the fridge. Turn it off before Shabbat and restore after Havdalah.</p>
+    <p style="font-weight:600;font-size:0.9rem;margin-bottom:0.5rem;color:var(--dark);" class="he-content">מה צריך:</p>
+    <p style="font-weight:600;font-size:0.9rem;margin-bottom:0.5rem;color:var(--dark);" class="en-content">What you need:</p>
+    <div class="tools-grid">
+      <span class="tool-tag he-content">⚡ מפסק טוגל SPST (5–10 ₪)</span>
+      <span class="tool-tag en-content">⚡ SPST toggle switch ($1–2)</span>
+      <span class="tool-tag he-content">🔌 2 חוטי חשמל (20–30 ס"מ)</span>
+      <span class="tool-tag en-content">🔌 2 electrical wires (8–12 in)</span>
+      <span class="tool-tag he-content">🔧 מברג קטן</span>
+      <span class="tool-tag en-content">🔧 Small screwdriver</span>
+      <span class="tool-tag he-content">✂️ קאטר / מהדק חוטים</span>
+      <span class="tool-tag en-content">✂️ Wire cutter / stripper</span>
+      <span class="tool-tag he-content">🔵 טייפ חשמלי</span>
+      <span class="tool-tag en-content">🔵 Electrical tape</span>
+    </div>
+    <div class="warning-box he-content">🔴 <strong>חשוב מאוד:</strong> נתקו את המקרר מהחשמל לפני כל עבודה!</div>
+    <div class="warning-box en-content">🔴 <strong>Very important:</strong> Unplug the refrigerator before doing any electrical work!</div>
+    <ul class="steps">
+      <li><span class="step-num">1</span><span class="he-content">פתחו את כיסוי הנורה הפנימית (בד"כ לחיצה + הרמה)</span><span class="en-content">Remove the interior light cover (usually press and lift)</span></li>
+      <li><span class="step-num">2</span><span class="he-content">זהו את 2 החוטים המחוברים לנורה / לסוקט שלה</span><span class="en-content">Identify the 2 wires connected to the bulb or its socket</span></li>
+      <li><span class="step-num">3</span><span class="he-content">חתכו אחד מהחוטים באמצע — העדיפו את החוט הצבעוני (לא שחור/אדמה)</span><span class="en-content">Cut one wire in the middle — prefer the colored wire (not black/ground)</span></li>
+      <li><span class="step-num">4</span><span class="he-content">קלפו ~1 ס"מ בידוד מכל קצה חתוך</span><span class="en-content">Strip ~0.5 inch of insulation from each cut end</span></li>
+      <li><span class="step-num">5</span><span class="he-content">חברו כל קצה לאחד מרגלי המפסק (הלחמה / הידוק בברגום)</span><span class="en-content">Connect each end to one terminal of the switch (solder or screw)</span></li>
+      <li><span class="step-num">6</span><span class="he-content">בצעו בידוד עם טייפ חשמלי או חום-מתכווץ</span><span class="en-content">Insulate with electrical tape or heat-shrink tubing</span></li>
+      <li><span class="step-num">7</span><span class="he-content">הדביקו / ברגו את המפסק במקום נגיש ונוח</span><span class="en-content">Mount the switch in a convenient, accessible location</span></li>
+      <li><span class="step-num">8</span><span class="he-content">חברו מחדש לחשמל ובדקו: מפסק פתוח = נורה כבויה ✓</span><span class="en-content">Plug back in and test: switch off = light off ✓</span></li>
+    </ul>
+    <div class="tip-box he-content">💡 לפני שבת: כיבוי המפסק מבטיח שפתיחת הדלת לא תדליק נורה!</div>
+    <div class="tip-box en-content">💡 Before Shabbat: flip the switch off to ensure opening the door won't activate the light!</div>
+  </div>
+
+  <!-- METHOD 4 -->
+  <div class="method-card pink fade-in">
+    <div class="method-badge he-content">🛒 מוכן מהמדף</div>
+    <div class="method-badge en-content">🛒 Ready-Made Product</div>
+    <h3 class="he-content">שיטה 4 — מתג שבת מוכן</h3>
+    <h3 class="en-content">Method 4 — Ready-Made Shabbat Switch</h3>
+    <p class="desc he-content">קיימים מוצרים מוכנים בשוק — מחוברים בין המיקרו-סוויץ׳ למעגל החשמלי ומבטלים את פעולתו בפשטות.</p>
+    <p class="desc en-content">Ready-made products are available that connect between the micro-switch and the electrical circuit, simply disabling it for Shabbat.</p>
+    <ul class="steps">
+      <li><span class="step-num">1</span><span class="he-content">חפשו "מפסק שבת למקרר" בחנויות ייעודיות</span><span class="en-content">Search for a "Shabbat fridge switch" in Judaica or appliance stores</span></li>
+      <li><span class="step-num">2</span><span class="he-content">ציינו את דגם המקרר לקבלת המוצר המתאים</span><span class="en-content">Provide your fridge model to get the right product</span></li>
+      <li><span class="step-num">3</span><span class="he-content">ההתקנה בד"כ פשוטה: חיבור מהיר ללא כלים</span><span class="en-content">Installation is usually simple — a quick connection, no tools required</span></li>
+    </ul>
+    <div class="tools-grid" style="margin-top:1rem;">
+      <span class="tool-tag he-content">💰 עלות: 50–150 ₪</span>
+      <span class="tool-tag en-content">💰 Cost: $15–40</span>
+      <span class="tool-tag he-content">⏱️ התקנה: 5 דקות</span>
+      <span class="tool-tag en-content">⏱️ Install time: 5 minutes</span>
+      <span class="tool-tag he-content">✅ בדוק הלכתית</span>
+      <span class="tool-tag en-content">✅ Halachically verified</span>
+    </div>
+  </div>
+</div>
+
+<div class="divider"><span>✦</span></div>
+
+<!-- TABLE -->
+<div class="section-wrapper">
+  <p class="section-label he-content">השוואה מהירה</p>
+  <p class="section-label en-content">Quick Comparison</p>
+  <h2 class="section-title he-content">איזו שיטה מתאימה לך?</h2>
+  <h2 class="section-title en-content">Which Method Is Right for You?</h2>
+
+  <div class="table-wrapper fade-in he-content">
+    <table>
+      <thead><tr><th>שיטה</th><th>קושי</th><th>עלות</th><th>כשרות</th><th>זמן</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1 — הוצאת נורה</strong></td><td><span class="stars">★</span>☆☆</td><td>חינם</td><td>✅ מושלם</td><td>1 דקה</td></tr>
+        <tr><td><strong>2 — מגנט</strong></td><td><span class="stars">★★</span>☆</td><td>~10 ₪</td><td>✅ טוב</td><td>10 דקות</td></tr>
+        <tr><td><strong>3 — מפסק ידני</strong></td><td><span class="stars">★★★</span></td><td>~20 ₪</td><td>✅ טוב</td><td>30–60 דקות</td></tr>
+        <tr><td><strong>4 — מוצר מוכן</strong></td><td><span class="stars">★</span>☆☆</td><td>50–150 ₪</td><td>✅ מושלם</td><td>5 דקות</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-wrapper fade-in en-content">
+    <table>
+      <thead><tr><th>Method</th><th>Difficulty</th><th>Cost</th><th>Halachic Status</th><th>Time</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1 — Remove Bulb</strong></td><td><span class="stars">★</span>☆☆</td><td>Free</td><td>✅ Perfect</td><td>1 min</td></tr>
+        <tr><td><strong>2 — Magnet</strong></td><td><span class="stars">★★</span>☆</td><td>~$3</td><td>✅ Good</td><td>10 min</td></tr>
+        <tr><td><strong>3 — Inline Switch</strong></td><td><span class="stars">★★★</span></td><td>~$5</td><td>✅ Good</td><td>30–60 min</td></tr>
+        <tr><td><strong>4 — Ready-Made</strong></td><td><span class="stars">★</span>☆☆</td><td>$15–40</td><td>✅ Perfect</td><td>5 min</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="divider"><span>✦</span></div>
+
+<!-- HALACHIC NOTE -->
+<section class="halacha-section">
+  <div class="halacha-card fade-in">
+    <div class="menorah">🕍</div>
+    <h3 class="he-content">הערה הלכתית חשובה</h3>
+    <h3 class="en-content">Important Halachic Note</h3>
+    <p class="he-content">
+      חלק מהמקררים כוללים מנגנונים נוספים — מדחס, מאוורר, תרמוסטט —
+      שעשויים להיות רלוונטיים הלכתית מעבר לנורת האור.<br><br>
+      <strong>מומלץ מאוד לשאול שאלת רב</strong> לגבי דגם המקרר הספציפי שלכם,
+      ולוודא שהפתרון שבחרתם מתאים לכל ההיבטים ההלכתיים.
+    </p>
+    <p class="en-content">
+      Some refrigerators include additional mechanisms — compressors, fans, thermostats —
+      that may have additional halachic relevance beyond the light bulb.<br><br>
+      <strong>It is strongly recommended to consult your rabbi</strong> regarding your specific fridge model,
+      and to verify that the solution you chose addresses all halachic considerations.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo-footer">Naira ✦ נאירה</div>
+  <p class="he-content">© כל הזכויות שמורות לנאירה</p>
+  <p class="en-content">© All rights reserved to Naira</p>
+</footer>
+
+<script>
+  function setLang(lang) {
+    const body = document.getElementById('body-root');
+    const html = document.getElementById('html-root');
+    const btnHe = document.getElementById('btn-he');
+    const btnEn = document.getElementById('btn-en');
+    if (lang === 'en') {
+      body.classList.add('ltr');
+      html.setAttribute('dir','ltr');
+      html.setAttribute('lang','en');
+      btnEn.classList.add('active');
+      btnHe.classList.remove('active');
+    } else {
+      body.classList.remove('ltr');
+      html.setAttribute('dir','rtl');
+      html.setAttribute('lang','he');
+      btnHe.classList.add('active');
+      btnEn.classList.remove('active');
+    }
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
